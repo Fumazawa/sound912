@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>音源聴取</title>
+
+<style>
+
+body{
+    font-family: sans-serif;
+    margin: 50px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+h1{
+    font-size: 28px;
+}
+
+button{
+    font-size: 20px;
+    padding: 10px 30px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>音源聴取</h1>
+
+<p>
+以下のボタンをクリックして音を再生してください．
+</p>
+
+<button id="playButton">音源</button>
+
+<p>
+※ 実験中は音量の調整を変更しないで下さい．
+</p>
+
+<audio id="audio">
+    <source src="09piano_midlow_2.wav" type="audio/wav">
+</audio>
+
+<script>
+
+const audio = document.getElementById("audio");
+const playButton = document.getElementById("playButton");
+
+playButton.onclick = () => {
+
+    // 再生中はボタンを無効化
+    playButton.disabled = true;
+
+    // 音源再生
+    audio.play();
+
+};
+
+// 再生終了後にボタンを再び有効化
+audio.addEventListener("ended", () => {
+
+    playButton.disabled = false;
+
+});
+
+</script>
+
+</body>
+</html>
